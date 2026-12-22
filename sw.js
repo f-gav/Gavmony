@@ -1,5 +1,5 @@
-const CACHE='gavmony-app-v3';
-const SHELL=['./','./index.html','./styles.css','./model.js','./app.js','./cloud.js','./cloud-core.js','./cloud-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='gavmony-app-v4';
+const SHELL=['./','./index.html','./privacy.html','./styles.css','./model.js','./app.js','./cloud.js','./cloud-core.js','./cloud-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('gavmony-app-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{const r=event.request;const url=new URL(r.url);if(r.method!=='GET'||url.origin!==self.location.origin||url.searchParams.has('code')||url.searchParams.has('error'))return;event.respondWith(fetch(r).then(response=>{if(response.ok)caches.open(CACHE).then(c=>c.put(r,response.clone()));return response}).catch(async()=>await caches.match(r)||(r.mode==='navigate'?await caches.match('./index.html'):Response.error())))});
