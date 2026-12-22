@@ -6,4 +6,3 @@ dialog{color:var(--text);background:var(--surface);border:1px solid var(--border
 @media(max-width:350px){.top-actions{gap:5px}.summary .panel{padding:8px}.bottom-nav button{font-size:9px}.menu-item{padding:9px;gap:7px}.menu-item span:first-child{display:none}.calendar-cell{min-height:46px}}
 
 .color-presets{display:flex;flex-wrap:wrap;gap:9px;margin-top:9px}.color-preset{width:29px;height:29px;border:2px solid var(--border,#444);border-radius:8px;cursor:pointer}.color-preset:hover,.color-preset:focus-visible{outline:2px solid currentColor;outline-offset:3px}.track-card strong small{font-weight:500}.quick{flex-wrap:wrap}
-.brand-logo{width:36px;height:36px;object-fit:contain;display:block;flex-shrink:0}
